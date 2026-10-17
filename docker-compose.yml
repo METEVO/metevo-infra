@@ -23,7 +23,7 @@ services:
     networks:
       - metevo
 
-  # Connects our LSP's RLN node to the UTEXO LSP peer, then issues USDm once.
+  # Connects our LSP's RLN node to the UTEXO LSP peer, then issues USDM once.
   our-lsp-bootstrap:
     image: alpine:3.20
     depends_on:

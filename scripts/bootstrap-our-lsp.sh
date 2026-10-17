@@ -2,14 +2,14 @@
 # Bootstrap our metevo LSP on UTEXO signet:
 #  1. wait for the LSP API to be healthy,
 #  2. connect our RLN node to the UTEXO LSP peer,
-#  3. issue USDm via POST /metevo/bootstrap,
+#  3. issue USDM via POST /metevo/bootstrap,
 #  4. print the SUPPORTED_ASSET_IDS line for the LSP .env.
 set -eu
 
 BASE="${METEVO_LSP_URL:-http://our-lsp:8080}"
 TOKEN="${METEVO_LSP_TOKEN:?METEVO_LSP_TOKEN is required}"
 PEER="${LSP_PEER:?LSP_PEER is required}"
-TICKER="${USDM_TICKER:-USDm}"
+TICKER="${USDM_TICKER:-USDM}"
 
 auth="Authorization: Bearer ${TOKEN}"
 
@@ -33,7 +33,7 @@ echo "$NODE_INFO"
 # base URL from inside the compose network (service rln, port 3001).
 # The utexo-lsp cron also opens channels automatically to any connected peer.
 
-echo "== issue USDm (idempotent: 409 means it already exists) =="
+echo "== issue USDM (idempotent: 409 means it already exists) =="
 RESP="$(wget -q -O - --header="$auth" --post-data='' \
   "$BASE/metevo/bootstrap?ticker=${TICKER}" 2>&1)" \
   && BOOTSTRAP_OK=1 || BOOTSTRAP_OK=0
