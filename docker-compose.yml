@@ -1,0 +1,47 @@
+services:
+  our-lsp:
+    build: ../utexo-lsp
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      SERVER_ADDR: ":8080"
+      DATABASE_DRIVER: "sqlite"
+      DATABASE_URL: "/data/utexo_lsp.db"
+      LSP_BASE_URL: "${RLN_BASE_URL:-http://rln:3001}"
+      LSP_TOKEN: "${RLN_TOKEN:-}"
+      RGB_NODE_BASE_URL: "${RLN_BASE_URL:-http://rln:3001}"
+      RGB_NODE_TOKEN: "${RLN_TOKEN:-}"
+      APAY_BEARER_TOKEN: "${METEVO_LSP_APAY_TOKEN}"
+      METEVO_USD_SATS_RATE: "${METEVO_USD_SATS_RATE:-3000}"
+      RGB_INVOICE_TRANSPORT_ENDPOINTS: "${PROXY_ENDPOINT}"
+      MIN_CONFIRMATIONS: "1"
+    ports:
+      - "8080:8080"
+    volumes:
+      - our-lsp-data:/data
+    networks:
+      - metevo
+
+  # Connects our LSP's RLN node to the UTEXO LSP peer, then issues USDm once.
+  our-lsp-bootstrap:
+    image: alpine:3.20
+    depends_on:
+      - our-lsp
+    environment:
+      METEVO_LSP_URL: "http://our-lsp:8080"
+      METEVO_LSP_TOKEN: "${METEVO_LSP_APAY_TOKEN}"
+      LSP_PEER: "${LSP_PEER}"
+      USDM_TICKER: "${USDM_TICKER:-USDm}"
+    entrypoint: ["/bin/sh", "/scripts/bootstrap-our-lsp.sh"]
+    volumes:
+      - ./scripts/bootstrap-our-lsp.sh:/scripts/bootstrap-our-lsp.sh:ro
+    networks:
+      - metevo
+
+volumes:
+  our-lsp-data:
+
+networks:
+  metevo:
+    driver: bridge
