@@ -21,14 +21,14 @@ Runs our fork of the UTEXO LSP (`utexo-lsp`) next to its rgb-lightning-node, con
 
 ## 📱 Hackathon Testing & Quick Start Guide
 
-The original setup and testing guide is kept verbatim below, in **Original Documentation → Usage**. The end-to-end two-phone test on regtest lives in the app README: [METEVO/metevo-app → Run it: two phones on a local regtest network](https://github.com/METEVO/metevo-app#-hackathon-testing--quick-start-guide).
+The original setup and testing guide is kept verbatim below, in **Original Documentation → Usage**. The end-to-end two-phone test on regtest lives in the app README: [METEVO/metevo-app → Run it: two phones on a local regtest network](https://github.com/METEVO/metevo-app#-hackathon-testing--quick-start-guide). The WASM two-device runbook is in [docs/regtest-wasm-two-device.md](docs/regtest-wasm-two-device.md).
 
 ## ⚠️ Known Limitations & Architectural Constraints
 
 > [!WARNING]
 > These constraints apply to the hackathon build.
 
-- **No Offline Support.** We could not run the RGB Lightning nodes directly inside the smartphone during the hackathon, because of technical and architectural constraints: the on-device node (WDK RGB Lightning in a Bare worklet) does not run reliably on Android yet. Each phone therefore talks to its own rgb-lightning-node server over REST (`EXPO_PUBLIC_WALLET_MODE=remote`) and needs a connection to it; when the node is unreachable the app shows the last known balances and disables payments until it is back.
+- **On-device node is new.** `EXPO_PUBLIC_WALLET_MODE=wasm` runs the RGB Lightning node inside a WebView on the phone; follow [docs/regtest-wasm-two-device.md](docs/regtest-wasm-two-device.md). The remote REST mode (`EXPO_PUBLIC_WALLET_MODE=remote`) remains available for the signet stack.
 - **No Swap Support.** Swap functionality is not implemented yet. Future work: connect the LSP (Lightning Service Provider, our `utexo-lsp` fork) to the swap mechanism, so USDm and BTC can be swapped over the same channels.
 
 ## 📚 Original Documentation
